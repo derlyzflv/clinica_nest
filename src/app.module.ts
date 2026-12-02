@@ -3,9 +3,10 @@ import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { PrismaModule } from './prisma/prisma.module.js';
-import { PacientesModule } from './patients/patients.module.js';
+import { PatientsModule } from './patients/patients.module.js';
 import { DoctorsModule } from './doctors/doctors.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { AppointmentsModule } from './appointments/appointments.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -20,9 +21,10 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       serviceId: 'project-name',
     }),
     PrismaModule,
-    PacientesModule,
+    PatientsModule,
     DoctorsModule,
     AuthModule,
+    AppointmentsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
