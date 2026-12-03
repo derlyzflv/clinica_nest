@@ -4,15 +4,19 @@ import {
     Get,
     Post
 } from '@nestjs/common';
+import { ApiOperation, ApiTags } from '@nestjs/swagger'
 import { AppointmentsService } from './appointments.service.js';
+import { CreateAppointmentDto } from './dto/create-appointment.dto.js';
 
+@ApiTags('Citas')
 @Controller('appointments')
 export class AppointmentsController {
     constructor(private readonly appointmentsService: AppointmentsService) { }
 
+    @ApiOperation({ summary: 'Agrega una nueva cita' })
     @Post()
-    create(@Body() body: any) {
-        return this.appointmentsService.create(body)
+    create(@Body() dto: CreateAppointmentDto) {
+        return this.appointmentsService.create(dto)
     }
 
     /*
@@ -25,6 +29,7 @@ export class AppointmentsController {
     }
     */
 
+    @ApiOperation({ summary: 'Obtiene todas las citas' })
     @Get()
     findAll() {
         return this.appointmentsService.findAll()
