@@ -3,6 +3,7 @@ import { AppModule, ObserveInstrument } from './app.module.js';
 import { PrismaExceptionFilter } from './prisma/prisma-exception.filter.js';
 import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger'
+import { LoggingInterceptor } from './common/logging.interceptor.js'
 import 'dotenv/config'
 
 
@@ -13,6 +14,7 @@ async function bootstrap() {
 
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }))
   app.useGlobalFilters(new PrismaExceptionFilter())
+  app.useGlobalInterceptors(new LoggingInterceptor())
 
   const config = new DocumentBuilder()
     .setTitle('Clínica Salud Integral')
