@@ -5,6 +5,7 @@ import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger'
 import { LoggingInterceptor } from './common/logging.interceptor.js'
 import 'dotenv/config'
+import { ConfigService } from '@nestjs/config';
 
 
 async function bootstrap() {
@@ -26,6 +27,9 @@ async function bootstrap() {
   const document = SwaggerModule.createDocument(app, config)
   SwaggerModule.setup('api/docs', app, document)
 
-  await app.listen(process.env.PORT ?? 3000);
+  const configService = app.get(ConfigService)
+  await app.listen(configService.getOrThrow<number>('PORT'))
+
+  // await app.listen(process.env.PORT ?? 3000);
 }
 await bootstrap();
